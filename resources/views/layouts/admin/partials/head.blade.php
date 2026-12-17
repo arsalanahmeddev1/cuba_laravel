@@ -10,10 +10,10 @@
       content="admin template, Cuba admin template, dashboard template, flat admin template, responsive admin template, web app"
     />
     <meta name="author" content="pixelstrap" />
-    <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="{{ $dashboardBranding['favicon'] ?? asset('assets/admin/images/favicon.png') }}" type="image/x-icon" />
     <link
       rel="shortcut icon"
-      href="../assets/images/favicon.png"
+      href="{{ $dashboardBranding['favicon'] ?? asset('assets/admin/images/favicon.png') }}"
       type="image/x-icon"
     />
     <!-- Google font-->
@@ -105,4 +105,40 @@
     <script defer src="{{ asset('assets/admin/css/style.js') }}"></script>
     <link href="{{ asset('assets/admin/css/responsive.css') }}" rel="stylesheet" />
     <link href="{{ asset('assets/admin/css/style.css') }}" rel="stylesheet" />
+    <style>
+      .page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .logo-wrapper.dashboard-brand-logo-wrap {
+        width: 100%;
+        max-width: 100%;
+        padding: 41px 7px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+      }
+      .sidebar-wrapper .dashboard-brand-logo-wrap a {
+        width: 100%;
+        max-width: 100%;
+      }
+      .sidebar-wrapper .dashboard-brand-logo {
+        max-width: 100% !important;
+        max-height: 48px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain;
+      }
+      .page-header .dashboard-brand-logo-wrap {
+        max-width: 140px;
+        max-height: 40px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .page-header .dashboard-brand-logo {
+        max-width: 140px !important;
+        max-height: 36px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain;
+      }
+    </style>
   

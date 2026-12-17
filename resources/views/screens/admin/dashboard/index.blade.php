@@ -1,4 +1,7 @@
 @extends('layouts.admin.master')
+@section('title', 'Dashboard')
+@section('breadcrumb_parent', 'Dashboard')
+@section('breadcrumb_current', 'Default')
 @section('content')
   <div class="container-fluid default-dashboard">
     <div class="row widget-grid">

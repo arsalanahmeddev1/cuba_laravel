@@ -3,6 +3,7 @@
 
 <head>
     @include('layouts.admin.partials.head')
+    @stack('styles')
 </head>
 
 <body onload="startTime()">
@@ -37,6 +38,7 @@
         </div>
     </div>
     @include('layouts.admin.partials.scripts')
+    @stack('scripts')
 </body>
 
 </html>

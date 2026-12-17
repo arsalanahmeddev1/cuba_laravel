@@ -1,0 +1,38 @@
+---
+description: WordPress-style CMS must never change frontend design — content source only
+alwaysApply: true
+---
+
+# CMS Design Preservation Standard
+
+When converting any static frontend section into a dynamic CMS section:
+
+## Core rule
+
+**Change where the content comes from, never how it is displayed.**
+
+Dynamic CMS content must look visually identical to the original static React implementation.
+
+## Required practices
+
+1. **Inspect first** — Read the original React component, CSS utilities, spacing, and markup before building the CMS editor or renderer.
+2. **Reuse the original shell** — Keep layout, media/overlay wrappers, padding, and containers in the React component. Do not invent a parallel layout.
+3. **Preserve classes** — Seed CKEditor HTML with the exact Tailwind/CSS classes from the original JSX. Do not replace them with new CMS-only styles that override typography or width.
+4. **No design-altering wrappers** — Avoid extra max-width, font-size, or line-height CSS on CMS content wrappers that fight the original utilities.
+5. **Seed real content** — Use the existing frontend copy/markup as the initial CMS value. No dummy/lorem content. Do not rewrite or shorten copy.
+6. **Safe re-seeding** — Seeders/migrations must not overwrite administrator edits. Prefer `firstOrCreate` / migrate-only-when-legacy.
+7. **CKEditor for foreground** — Editable text, headings, and CTA links live in one editor when that matches the section. Preserve `class`, `href`, and required tags through sanitization.
+8. **Media stays separate** — Background image/video remain dedicated media fields when they are layout chrome, not body copy. Use the shared `media-upload` partial with instant preview (see `cms-admin-media-preview` rule).
+9. **Sanitization** — Strip scripts and event handlers; allow the tags/attributes the section needs (`a`, `span`, `p`, `h1`, `div`, `svg`, `class`, `href`, etc.).
+10. **Verify visually** — Compare dynamic output to the static original at desktop/tablet/mobile before converting the next section.
+11. **Repeatable lists** — Use the shared schema-driven attributes system (see `cms-repeatable-attributes` rule). Never hardcode fixed item inputs or put structural lists in CKEditor.
+12. **Admin UI copy** — Field labels only. No developer/implementation instructions in the admin UI (no “keep CSS classes”, “line-mask”, “do not put X in CKEditor”, etc.).
+13. **No timestamps on section edit screens** — Do not show “Last updated …” / time under the section title on edit forms.
+
+## Anti-patterns
+
+- Shrinking font size to “fix” wrapping caused by a too-narrow container
+- Re-implementing headings without the original `line-mask` / `Lines` structure when that structure defines the line breaks
+- Separate button inputs when CTAs were part of the composed foreground (prefer CKEditor HTML with original button classes)
+- Global CMS CSS that restyles `h1`/`p` differently from the original section
+- Developer notes, implementation hints, or last-updated timestamps in CMS edit UIs

@@ -1,0 +1,50 @@
+---
+description: Schema-driven CMS repeatable attributes (ACF-style repeater) for all future sections
+alwaysApply: true
+---
+
+# CMS Repeatable Attributes Standard
+
+When a CMS section needs repeated items (services, features, cards, stats, FAQs, benefits, icons, etc.), use the shared **schema-driven attributes** system. Do not invent per-section hardcoded field arrays or one-off management UIs.
+
+## Core rule
+
+**One repeater architecture for the whole project.** Each section only declares which fields it needs.
+
+## Architecture
+
+1. **Registry** — `App\Services\Cms\Attributes\SectionAttributeRegistry` maps `section type` → `AttributeSchema`.
+2. **Schema** — `AttributeSchema` + `AttributeFieldDefinition` describe key, labels, and fields (`text`, `textarea`, `url`, `image`, `icon`, `number`, `checkbox`).
+3. **Normalize** — `AttributeNormalizer` validates/orders items and assigns stable `id`s before saving into `CmsPageSection.settings`.
+4. **Admin UI** — Blade partials `attributes-repeater` + `attributes-repeater-item` and `public/assets/admin/js/cms-attributes-repeater.js` (add / edit / remove / drag-and-drop).
+5. **Storage** — Persist under `settings[{schema.key}]` as an ordered JSON array. Prefer existing CMS JSON settings; no duplicate modules.
+
+## Admin repeater layout (required)
+
+Apply this UI through the shared partials only — never invent a per-section layout:
+
+1. **One attribute per row** — vertical stack; never a multi-column / horizontal card grid.
+2. **Full-width inputs** — each row’s field container spans the available width.
+3. **Row structure** — drag handle on the left → bordered field container → Remove button outside the field container on the right.
+4. **Alignment** — consistent vertical centering and spacing between handle, fields, and Remove.
+5. **Add control** — “Add …” button sits **below** the attributes list (not beside the section title).
+6. **Behavior** — preserve add, edit, remove, drag-reorder, and save; only change presentation via the shared component.
+7. **No developer help copy** — schema `help` stays empty unless the product owner asks for end-user guidance; never put implementation notes in the admin UI.
+
+## Required practices
+
+1. **Register the schema** for the section type before building the edit form.
+2. **Show only required fields** for that section (e.g. Our Approach = single `text` label).
+3. **Do not put repeatable lists in CKEditor** when they are structural lists (bullets, cards, stats).
+4. **Seed real items** from the static frontend; use `firstOrCreate` / migrate-empty-only so admin edits are not overwritten.
+5. **Preserve frontend shell** — React keeps original list markup/classes; map CMS items into that shell.
+6. **Order is array order** after drag-and-drop; do not rely on a separate sort column unless needed later.
+7. **Validate** with `$schema->validationRules()` merged into the section FormRequest.
+
+## Anti-patterns
+
+- Hardcoding `service_1` … `service_5` inputs
+- Separate button/URL fields when a future card schema should use `title` + `url` + `image`
+- Rebuilding a new repeater JS/CSS stack per section
+- Storing unordered objects keyed by slug when display order matters
+- Horizontal multi-item grids, Remove nested inside the input border, or Add button above/beside the list header

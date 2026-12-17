@@ -1,0 +1,35 @@
+---
+description: Instant image/video preview for all admin media upload fields
+alwaysApply: true
+---
+
+# Admin Media Upload Preview Standard
+
+All admin image/video file fields must use the shared upload + instant-preview component. Do not duplicate preview logic per form.
+
+## Component
+
+- Blade: `resources/views/screens/admin/pages/sections/partials/media-upload.blade.php`
+- JS: `public/assets/admin/js/cms-media-preview.js` (`[data-cms-media-upload]`)
+
+Include the partial for every admin media field (logo, background, gallery item image, etc.). Pass `fileField`, `pathField`, `removeField`, `currentPath`, and `imagesOnly` as needed.
+
+## Required behavior
+
+1. **Instant preview** — Selecting a file updates the preview immediately (no save / no page refresh).
+2. **Replace** — A newly selected file replaces the previous preview.
+3. **Saved default** — Edit screens show the currently saved media in the preview by default.
+4. **Clear selection** — Clearing the file input restores the saved media preview (when present).
+5. **Remove** — Checking “Remove current media” hides the preview; unchecking restores the saved preview unless a new file is selected.
+6. **Aspect ratio** — Preview uses `object-fit: contain` / auto dimensions — no stretch or crop distortion.
+7. **Object URLs** — Revoke temporary `URL.createObjectURL` values on replace, clear, remove, and unload to avoid leaks.
+8. **Reuse only** — Wire new fields through this partial + JS; do not copy-paste preview scripts into section views.
+9. **Relative public URLs** — Persist `/storage/...` paths via `PageMediaService` (never absolute `APP_URL` hosts). Absolute `http://localhost/storage/...` breaks when the app runs on another port/host.
+
+## Anti-patterns
+
+- Per-page preview scripts or inline `onchange` handlers
+- Stretching previews with fixed width+height without `object-fit: contain`
+- Leaving object URLs unreclaimed
+- Skipping the shared partial for a one-off upload field
+- Saving `Storage::url()` absolute links that embed `APP_URL` into CMS settings

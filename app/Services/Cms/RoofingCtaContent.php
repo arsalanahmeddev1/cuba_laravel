@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Services\Cms;
+
+class RoofingCtaContent
+{
+    public static function originalContentHtml(): string
+    {
+        return <<<'HTML'
+<div class="grid max-w-7xl items-end gap-10 md:grid-cols-[1.5fr_1fr]">
+<div>
+<p class="eyebrow text-accent">Request an estimate</p>
+<h2 class="mt-5 text-4xl leading-[1.05] sm:text-5xl">
+<span class="line-mask"><span style="--d: 0ms">Thinking about your roof?</span></span>
+<span class="line-mask"><span style="--d: 110ms">Let's take a look.</span></span>
+</h2>
+</div>
+<div>
+<p class="text-base leading-relaxed text-secondary-foreground/80">Share a few details about your property and what you have in mind. We'll follow up to discuss the work and arrange an estimate.</p>
+<div class="mt-8">
+<a class="group inline-flex items-center gap-3 px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors duration-300 bg-primary text-primary-foreground hover:bg-accent" href="/contact">Request an Estimate<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</div>
+</div>
+HTML;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function defaultSettings(): array
+    {
+        return [
+            'content' => self::originalContentHtml(),
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $settings
+     * @return array<string, mixed>
+     */
+    public static function migrateSettings(array $settings): array
+    {
+        $content = (string) ($settings['content'] ?? '');
+        if ($content === '' || ! str_contains($content, 'line-mask')) {
+            $settings['content'] = self::originalContentHtml();
+        }
+
+        return $settings;
+    }
+}

@@ -1,3 +1,206 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../js";
+@source "../views";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+[x-cloak] {
+  display: none !important;
+}
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-copper: var(--copper);
+  --color-warm-gray: var(--warm-gray);
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+}
+
+:root {
+  --radius: 0.25rem;
+  --ivory: oklch(0.948 0.017 85);
+  --warm-gray: oklch(0.83 0.016 75);
+  --charcoal: oklch(0.235 0.004 106);
+  --flag-red: oklch(0.47 0.15 27);
+  --flag-navy: oklch(0.41 0.07 258);
+  --copper: oklch(0.6 0.11 55);
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--charcoal);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--warm-gray);
+  --secondary-foreground: var(--charcoal);
+  --muted: oklch(0.91 0.016 80);
+  --muted-foreground: oklch(0.45 0.01 90);
+  --accent: var(--flag-red);
+  --accent-foreground: oklch(0.98 0.01 85);
+  --navy: var(--flag-navy);
+  --navy-foreground: oklch(0.97 0.01 85);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.82 0.015 80);
+  --input: oklch(0.8 0.015 80);
+  --ring: var(--flag-navy);
+  --ink: oklch(0.18 0.004 106);
+  --ink-foreground: var(--ivory);
+  --chart-1: var(--flag-red); --chart-2: var(--flag-navy); --chart-3: var(--charcoal); --chart-4: var(--warm-gray); --chart-5: var(--copper);
+  --sidebar: var(--ivory); --sidebar-foreground: var(--charcoal); --sidebar-primary: var(--charcoal); --sidebar-primary-foreground: var(--ivory); --sidebar-accent: var(--muted); --sidebar-accent-foreground: var(--charcoal); --sidebar-border: var(--border); --sidebar-ring: var(--ring);
+  --shadow-soft: 0 30px 60px -30px oklch(0.2 0.01 90 / 0.35);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; letter-spacing: 0; }
+  ::selection { background: var(--charcoal); color: var(--ivory); }
+}
+
+/* Hide the Lovable badge everywhere */
+#lovable-badge { display: none !important; }
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/*
+ * CMS hero content must keep the original React utility classes from PageHero.
+ * Do not override typography / spacing here — that caused the 4-line heading regression.
+ */
+.cms-hero-content > .eyebrow,
+.cms-hero-content > p.eyebrow {
+  margin: 0;
+}
+.cms-hero-content a {
+  text-decoration: none;
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-out-expo), transform 1.1s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal-mask > .mask-inner { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.reveal-mask.is-in > .mask-inner { clip-path: inset(0 0 0 0); }
+.reveal-mask img { transform: scale(1.12); transition: transform 1.8s var(--ease-out-expo); }
+.reveal-mask.is-in img { transform: scale(1); }
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.line-mask > span { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.is-in > .line-mask > span { transform: none; }
+
+
+.link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out-expo); }
+.link-underline:hover, .link-underline[aria-current="page"] { background-size: 100% 1px; }
+
+.img-zoom img { transition: transform 1.2s var(--ease-out-expo); }
+.img-zoom:hover img { transform: scale(1.05); }
+
+/* Brand loader */
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--ivory); transition: opacity 0.9s var(--ease-out-expo), visibility 0.9s; animation: loader-failsafe 0s linear 4.5s forwards; }
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-mark { width: min(62vw, 300px); clip-path: inset(0 100% 0 0); animation: loader-draw 1.4s var(--ease-out-expo) 0.15s forwards; }
+.loader-word { opacity: 0; letter-spacing: 0.6em; animation: loader-word 1.4s var(--ease-out-expo) 0.7s forwards; }
+.loader-rule { height: 1px; width: 0; background: var(--charcoal); animation: loader-rule 1.6s var(--ease-out-expo) 0.5s forwards; }
+@keyframes loader-draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes loader-word { to { opacity: 1; letter-spacing: 0.32em; } }
+@keyframes loader-rule { to { width: min(40vw, 160px); } }
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+
+@keyframes slow-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-zoom { animation: slow-zoom 2.6s var(--ease-out-expo) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  .reveal, .reveal-mask > .mask-inner, .line-mask > span { opacity: 1; transform: none; clip-path: none; }
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 640px) {
+  .reveal { transform: translateY(16px); }
+}

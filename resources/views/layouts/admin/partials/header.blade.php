@@ -1,14 +1,11 @@
 <div class="page-header">
   <div class="header-wrapper row m-0">
     <div class="header-logo-wrapper col-auto p-0">
-      <div class="logo-wrapper">
-        <a href="index.html"><img
-            class="img-fluid for-light"
-            src="{{ asset('assets/admin/images/logo/logo.png') }}"
-            alt="" /><img
-            class="img-fluid for-dark"
-            src="{{ asset('assets/admin/images/logo/logo_dark.png') }}"
-            alt="" /></a>
+      <div class="logo-wrapper dashboard-brand-logo-wrap">
+        <a href="{{ route('admin.dashboard') }}">
+          <img class="img-fluid for-light dashboard-brand-logo" src="{{ $dashboardBranding['logoLight'] }}" alt="" />
+          <img class="img-fluid for-dark dashboard-brand-logo" src="{{ $dashboardBranding['logoDark'] }}" alt="" />
+        </a>
       </div>
       <div class="toggle-sidebar">
         <i
@@ -33,27 +30,26 @@
               src="{{ asset('assets/admin/images/dashboard/profile.png') }}"
               alt="" />
             <div class="flex-grow-1">
-              <span>Emay Walter</span>
+              <span>{{ Auth::user()->name ?? 'Admin' }}</span>
               <p class="mb-0">
-                Admin <i class="middle fa-solid fa-angle-down"></i>
+                {{ ucfirst(Auth::user()->role ?? 'admin') }} <i class="middle fa-solid fa-angle-down"></i>
               </p>
             </div>
           </div>
           <ul class="profile-dropdown onhover-show-div">
             <li>
-              <a href="sign-up.html"><i data-feather="user"></i><span>Account </span></a>
+              <a href="{{ route('profile.edit') }}"><i data-feather="user"></i><span>Profile</span></a>
             </li>
             <li>
-              <a href="mail-box.html"><i data-feather="mail"></i><span>Inbox</span></a>
+              <a href="{{ route('admin.dashboard') }}"><i data-feather="home"></i><span>Dashboard</span></a>
             </li>
             <li>
-              <a href="task.html"><i data-feather="file-text"></i><span>Taskboard</span></a>
-            </li>
-            <li>
-              <a href="add-user.html"><i data-feather="settings"></i><span>Settings</span></a>
-            </li>
-            <li>
-              <a href="login.html"><i data-feather="log-in"> </i><span>Log out</span></a>
+              <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="border-0 bg-transparent p-0 w-100 text-start d-flex align-items-center gap-2">
+                  <i data-feather="log-in"></i><span>Log out</span>
+                </button>
+              </form>
             </li>
           </ul>
         </li>

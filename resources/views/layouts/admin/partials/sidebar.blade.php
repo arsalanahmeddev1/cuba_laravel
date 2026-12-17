@@ -3,10 +3,10 @@
 @endphp
 
 <div class="sidebar-wrapper" data-sidebar-layout="stroke-svg">
-    <div class="logo-wrapper">
-        <a href="">
-            <img class="img-fluid for-light" src="{{ asset('assets/admin/images/logo/logo.png') }}" alt="" style="max-width: 200px" />
-            <img class="img-fluid for-dark" src="{{ asset('assets/admin/images/logo/logo_dark.png') }}" alt="" style="max-width: 200px" />
+    <div class="logo-wrapper dashboard-brand-logo-wrap">
+        <a href="{{ route('admin.dashboard') }}">
+            <img class="img-fluid for-light dashboard-brand-logo" src="{{ $dashboardBranding['logoLight'] }}" alt="" />
+            <img class="img-fluid for-dark dashboard-brand-logo" src="{{ $dashboardBranding['logoDark'] }}" alt="" />
         </a>
 
         <div class="back-btn">
@@ -63,10 +63,26 @@
                         @if ($hasChildren)
                             <ul class="sidebar-submenu">
                                 @foreach ($module->children as $child)
+                                    @php
+                                        $hasGrandChildren = $child->children && $child->children->count() > 0;
+                                    @endphp
                                     <li>
-                                        <a href="{{ Route::has($child->route_name) ? route($child->route_name) : '#' }}">
-                                            {{ $child->name }}
-                                        </a>
+                                        @if ($hasGrandChildren)
+                                            <a class="submenu-title" href="#">{{ $child->name }}</a>
+                                            <ul class="sidebar-submenu">
+                                                @foreach ($child->children as $grand)
+                                                    <li>
+                                                        <a href="{{ Route::has($grand->route_name) ? route($grand->route_name) : '#' }}">
+                                                            {{ $grand->name }}
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            <a href="{{ Route::has($child->route_name) ? route($child->route_name) : '#' }}">
+                                                {{ $child->name }}
+                                            </a>
+                                        @endif
                                     </li>
                                 @endforeach
                             </ul>
